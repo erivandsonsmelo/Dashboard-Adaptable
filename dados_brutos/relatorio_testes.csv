@@ -1,0 +1,3 @@
+Nome do Caso de Teste,Status_Run,Tempo_ms
+test_login_sucesso,PASSED,450
+test_cadastro_usuario,FAILED,1200
