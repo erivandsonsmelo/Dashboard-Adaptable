@@ -1,3 +1,36 @@
-Nome do Caso de Teste,Status_Run,Tempo_ms
-test_login_sucesso,PASSED,450
-test_cadastro_usuario,FAILED,1200
+timestamp,id_evento,severidade,servidor_alvo,descricao_incidente,tempo_resposta_api
+2026-05-22T14:20:01Z,EVT-902,CRITICAL,prod-db-01,Tentativa de SQL Injection detectada no IP 192.168.1.50,12ms
+22/05/2026 14:20:01,EVT-902,critical,prod-db-01,Tentativa de SQL Injection detectada no IP 192.168.1.50,12 ms
+2026-05-22T14:21:15Z,EVT-404,WARNING,web-auth-srv,Estouro de tentativas de login (Brute Force suspeito),450ms
+2026-05-22T14:21:15Z,EVT-404,Warning,web-auth-srv,Estouro de tentativas de login (Brute Force suspeito),0.45s
+,EVT-101,INFO,api-gateway-main,Ping de rotina do healthcheck do sistema,8ms
+2026-05-22T14:22:00Z,EVT-500,ERROR,payment-worker,TIMEOUT CONEXAO GATEWAY PAGAMENTO - ERRO 504,5000ms
+2026-05-22T14:22:00Z,EVT-500,error,payment-worker,TIMEOUT CONEXAO GATEWAY PAGAMENTO - ERRO 504,5000ms
+2026-05-22T14:23:45Z,EVT-999,CRITICAL,prod-db-01,Uso de CPU atingiu 98% no banco de dados principal,
+2026-05-22T14:24:12Z,EVT-302,SUCCESS,cdn-edge-cache,Purge de cache realizado com sucesso,120ms
+2026-05-22T14:24:12Z,EVT-302,success,cdn-edge-cache,Purge de cache realizado com sucesso,120ms
+,EVT-000,,unknown-host,Log fantasma sem severidade e sem timestamp definido,0ms
+2026-05-22T14:25:30Z,EVT-404,WARNING,web-auth-srv,Estouro de tentativas de login (Brute Force suspeito),450ms
+2026-05-22T14:26:00Z,EVT-505,CRITICAL,storage-s3-backup,Falha crítica ao sincronizar bucket de backup (Acesso Negado),10500ms
+2026-05-22T14:27:10Z,EVT-101,INFO,api-gateway-main,Ping de rotina do healthcheck do sistema,8ms
+2026-05-22T14:27:10Z,EVT-101,info,api-gateway-main,Ping de rotina do healthcheck do sistema,8ms
+2026-05-22T14:28:15Z,EVT-601,LOW,analytics-worker,Processamento de lote concluido fora do horario de pico,8900ms
+2026-05-22T14:28:15Z,EVT-601,low,analytics-worker,Processamento de lote concluido fora do horario de pico,8900 ms
+2026-05-22T14:29:40-03:00,EVT-902,CRITICAL,prod-db-01,Nova tentativa de injeçao SQL bloqueada pelo WAF,15ms
+2026-05-22T14:30:00Z,EVT-503,ERROR,payment-worker,Falha de handshake SSL com o provedor de cartoes,ERROR
+2026-05-22T14:31:10Z,EVT-200,INFO,web-auth-srv,"Renovaçao de certificado SSL concluida pelo Let's Encrypt",320ms
+2026-05-22T14:32:05Z,EVT-404,WARNING,web-auth-srv,Estouro de tentativas de login (Brute Force suspeito),450ms
+2026-05-22T14:33:18Z,EVT-701,HIGH,search-index-srv,Indexaçao ElasticSearch atrasada devido a alto I/O de disco,1250ms
+22/05/2026 14:33:18,EVT-701,High,search-index-srv,Indexaçao ElasticSearch atrasada devido a alto I/O de disco,1.25s
+,EVT-101,INFO,api-gateway-main,Ping de rotina do healthcheck do sistema,7ms
+2026-05-22T14:35:00Z,EVT-999,CRITICAL,prod-db-01,Memoria RAM esgotada (OOM Killer disparado no processo kernel),N/A
+2026-05-22T14:35:00Z,EVT-999,critical,prod-db-01,Memoria RAM esgotada (OOM Killer disparado no processo kernel),0ms
+2026-05-22T14:36:12Z,EVT-302,SUCCESS,cdn-edge-cache,Purge de cache realizado com sucesso,115ms
+2026-05-22T14:37:45Z,EVT-500,ERROR,payment-worker,Conexao recusada pela API bancaria externa,3400ms
+22/05/2026 14:37:45,EVT-500,error,payment-worker,Conexao recusada pela API bancaria externa,3.4 seg
+2026-05-22T14:39:01Z,EVT-202,INFO,notification-hub,Envio em lote de 5000 emails de marketing finalizado,18900ms
+2026-05-22T14:40:00Z,EVT-401,HIGH,web-auth-srv,Multiplos acessos com chaves de API expiradas detectados,,
+2026-05-22T14:41:15Z,EVT-101,INFO,api-gateway-main,Ping de rotina do healthcheck do sistema,9ms
+2026-05-22T14:41:15Z,EVT-101,info,api-gateway-main,Ping de rotina do healthcheck do sistema,9ms
+2026-05-22T14:42:30Z,EVT-808,LOW,monitoring-agent,Coleta de metricas de telemetria enviada para Datadog,45ms
+2026-05-22T14:43:00Z,EVT-505,CRITICAL,storage-s3-backup,Tentativa automatica de re-sincronizaçao de backup falhou novamente,12000ms

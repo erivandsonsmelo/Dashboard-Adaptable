@@ -1,2 +1,4 @@
 key.txt
 /dados_limpos
+/__pycache__
+/dados_brutos/temp_upload.csv

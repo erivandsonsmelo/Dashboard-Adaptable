@@ -17,23 +17,27 @@ def load_key():
 
 
 
+# transform.py (Ajuste na leitura inicial)
+
 def higienizar_com_gemini(caminho_arquivo_sujo):
     """
-    Lê uma planilha suja, envia para o Gemini limpar, recebe o resultado
-    em formato CSV textual encapsulado em um JSON estável e reconverte para DataFrame.
+    Lê uma planilha suja como TEXTO PURO (evitando erros de quebra de tokens),
+    envia para o Gemini limpar e reconverte o resultado final.
     """
     client = genai.Client(api_key=load_key())
 
-    print(f"\n[AI] Lendo arquivo bruto: {caminho_arquivo_sujo}")
-    df_sujo = pd.read_csv(caminho_arquivo_sujo)
-    conteudo_planilha_texto = df_sujo.to_string(index=False)
+    print(f"\n[AI] Lendo arquivo bruto em modo textual: {caminho_arquivo_sujo}")
+    
+    # CORREÇÃO: Lendo o arquivo como string pura para o Python não quebrar com vírgulas extras
+    with open(caminho_arquivo_sujo, "r", encoding="utf-8") as f:
+        conteudo_planilha_texto = f.read()
 
-    # 1. Prompt focado em gerar uma saída CSV textual limpa
+    # O prompt permanece exatamente o mesmo de antes...
     prompt = f"""
     Você é um Engenheiro de Dados especialista em Higienização de Planilhas.
     Analise a tabela textual abaixo e aplique as seguintes regras de limpeza:
     1. Remova linhas duplicadas ou registros repetidos.
-    2. Padronize os textos das células deixando no padrão de título (Ex: 'camiseta algodão' ou 'CAMISETA' vira 'Camiseta Algodão').
+    2. Padronize os textos das células deixando no padrão de título (Ex: 'camiseta algodão' vira 'Camiseta Algodão').
     3. Remova símbolos de moeda (como R$) e espaços extras que estejam grudados nos números.
     4. Trate dados vazios ou nulos de forma coerente (Texto em branco vira 'Não Informado', números vazios viram 0).
 
@@ -42,6 +46,7 @@ def higienizar_com_gemini(caminho_arquivo_sujo):
     Dados da Planilha Suja:
     {conteudo_planilha_texto}
     """
+    
 
     print("[AI] Enviando dados para o modelo gemini-2.5-flash...")
 
